@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <meta name="referrer" content="no-referrer">
+  <title>Přihlášení – Hudební studio</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="auth.css">
+</head>
+<body class="page auth-page">
+
+  <main class="auth-card">
+    <div class="auth-brand">
+      <img src="favicon.svg" alt="">
+      <h1>Hudební studio</h1>
+      <p>Přihlas se ke svému účtu</p>
+    </div>
+
+    <div id="notice" class="notice" hidden></div>
+
+    <form id="login-form" novalidate>
+      <label class="field">Uživatelské jméno
+        <input id="username" class="text-input" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required autofocus>
+      </label>
+
+      <label class="field">Heslo
+        <span class="pw-wrap">
+          <input id="password" class="text-input" type="password" autocomplete="current-password" required>
+          <button id="toggle-pw" class="btn small" type="button">Zobrazit</button>
+        </span>
+      </label>
+
+      <label class="check" style="margin-bottom:16px">
+        <input id="remember" type="checkbox"> Zůstat přihlášen na tomto zařízení
+      </label>
+
+      <button id="submit" class="btn accent wide" type="submit">Přihlásit se</button>
+    </form>
+
+    <p class="auth-foot">Účty zakládá administrátor. Samostatná registrace není možná.</p>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="helpers.js"></script>
+  <script src="accounts.js"></script>
+  <script src="auth.js"></script>
+  <script src="login.js"></script>
+</body>
+</html>

@@ -1,0 +1,225 @@
+/* ==========================================================================
+   css/auth.css – přihlašovací stránka, správa účtů, účet, zámek studia
+   (načítá se po style.css a používá jeho barvy)
+   ========================================================================== */
+
+/* Stránky mimo editor se smí posouvat a text jde označit */
+body.page {
+  display: block;
+  height: auto;
+  min-height: 100vh;
+  overflow: auto;
+  -webkit-user-select: text;
+  user-select: text;
+}
+html:has(body.page) { overflow: auto; height: auto; }
+
+/* ---------------------------------------------------------------- Formuláře */
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 14px;
+  color: var(--text-dim);
+}
+.field .text-input { width: 100%; }
+
+.pw-wrap { display: flex; gap: 6px; }
+.pw-wrap .text-input { flex: 1 1 auto; min-width: 0; }
+
+.btn.wide { width: 100%; padding: 10px 14px; }
+
+.link-btn {
+  background: none;
+  border: none;
+  color: var(--accent);
+  font: inherit;
+  cursor: pointer;
+  padding: 4px 0;
+}
+.link-btn:hover { text-decoration: underline; }
+
+.notice {
+  border-radius: var(--radius);
+  padding: 10px 12px;
+  margin-bottom: 14px;
+  line-height: 1.45;
+  background: #1f2a3a;
+  border: 1px solid #2e4666;
+}
+.notice.error { background: #34202a; border-color: var(--danger); }
+.notice.success { background: #1c3026; border-color: #3f9d63; }
+.notice.warn { background: #332b1a; border-color: var(--warn); }
+
+/* ---------------------------------------------------------------- Přihlašovací karta */
+
+body.auth-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: radial-gradient(circle at 30% 20%, #1b2433, var(--bg) 60%);
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 400px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 28px 28px 22px;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55);
+}
+
+.auth-brand { text-align: center; margin-bottom: 20px; }
+.auth-brand img { width: 64px; height: 64px; }
+.auth-brand h1 { margin: 10px 0 2px; font-size: 22px; }
+.auth-brand p { margin: 0; color: var(--text-dim); }
+
+.auth-foot { margin: 14px 0 0; text-align: center; color: var(--text-dim); font-size: 12px; }
+.auth-links { display: flex; justify-content: space-between; margin-top: 10px; }
+
+/* ---------------------------------------------------------------- Stránky se správou */
+
+.page-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 12px 20px;
+  background: var(--bg-panel);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.page-bar h1 { margin: 0; font-size: 18px; }
+.page-bar .who { color: var(--text-dim); }
+a.btn { text-decoration: none; display: inline-block; }
+
+.page-main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 22px 20px 60px;
+}
+.page-main.narrow { max-width: 520px; }
+
+.card {
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px 22px;
+  margin-bottom: 20px;
+}
+.card h2 { margin: 0 0 14px; font-size: 16px; }
+.card-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+.card-head h2 { margin: 0; }
+.card-head .text-input { width: 240px; }
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0 16px;
+}
+
+.inline-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+
+.hint { color: var(--text-dim); font-size: 12px; margin-top: -6px; margin-bottom: 14px; }
+
+.cred-box {
+  font-family: "Consolas", "SF Mono", monospace;
+  background: #0f1116;
+  border: 1px dashed #3f9d63;
+  border-radius: var(--radius);
+  padding: 10px 12px;
+  margin: 8px 0;
+  word-break: break-all;
+}
+
+/* Tabulka účtů */
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 10px 10px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+th { color: var(--text-dim); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: 0.6px; white-space: nowrap; }
+td.actions { white-space: nowrap; }
+td.actions .btn { margin-right: 4px; }
+tr.blocked td { opacity: 0.6; }
+
+.badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  background: #263044;
+  color: var(--text);
+}
+.badge.admin { background: #3a2f5a; color: #cdb8ff; }
+.badge.ok { background: #1c3026; color: #8be28b; }
+.badge.off { background: #34202a; color: #ff9aa5; }
+.badge.temp { background: #332b1a; color: var(--warn); }
+
+.empty-row { color: var(--text-dim); text-align: center; padding: 24px; }
+
+.btn.danger:hover:not(:disabled) { background: #3a1d22; border-color: var(--danger); color: var(--danger); }
+
+.strength { height: 5px; border-radius: 3px; background: #2a2f3d; overflow: hidden; margin-top: -6px; margin-bottom: 14px; }
+.strength > div { height: 100%; width: 0; transition: width 0.15s, background 0.15s; }
+
+/* ---------------------------------------------------------------- Uživatel v horní liště editoru */
+
+.userbox { display: flex; align-items: center; gap: 8px; color: var(--text-dim); }
+.userbox .user-name { color: var(--text); font-weight: 600; max-width: 180px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* ---------------------------------------------------------------- Ověřování a zámek studia */
+
+.auth-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  background: var(--bg);
+  font-size: 15px;
+  text-align: center;
+  padding: 20px;
+}
+body.locked .auth-screen { display: flex; }
+body.locked .topbar, body.locked .workspace, body.locked .inspector { display: none; }
+
+.lock-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 400;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(8, 10, 14, 0.96);
+  -webkit-user-select: text;
+  user-select: text;
+}
+.lock-box {
+  width: 380px;
+  max-width: 92vw;
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 24px;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.6);
+}
+.lock-box h2 { margin: 0 0 8px; }
+.lock-box p { color: var(--text-dim); line-height: 1.45; margin: 0 0 14px; }
+.lock-box .text-input { width: 100%; }
+.lock-msg { color: #ff9aa5; min-height: 18px; margin-top: 8px; }
+
+@media (max-width: 760px) {
+  .card { padding: 16px; }
+  th:nth-child(5), td:nth-child(5), th:nth-child(6), td:nth-child(6) { display: none; }
+}
+
+/* Správa účtů bez Firebase */
+.code-area { width: 100%; font-family: "Consolas", "SF Mono", monospace; font-size: 12px; resize: vertical; }
+.steps { margin: 0; padding-left: 20px; line-height: 1.7; }

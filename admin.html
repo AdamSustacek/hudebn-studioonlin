@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <meta name="referrer" content="no-referrer">
+  <title>Správa účtů – Hudební studio</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="auth.css">
+</head>
+<body class="page">
+
+  <header class="page-bar">
+    <a class="btn" href="index.html">← Zpět do studia</a>
+    <h1>Správa účtů</h1>
+    <span class="spacer"></span>
+    <span id="who" class="who"></span>
+    <button id="btn-logout" class="btn" type="button">Odhlásit</button>
+  </header>
+
+  <main class="page-main">
+
+    <section class="card">
+      <h2>Účty</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Jméno</th><th>Uživatelské jméno</th><th>Role</th></tr></thead>
+          <tbody id="users-body"></tbody>
+        </table>
+      </div>
+      <p class="hint" style="margin-top:12px">Seznam se čte ze souboru <b>accounts.js</b>. Změny (nový účet, nové heslo, odebrání) se dělají úpravou tohoto souboru na GitHubu – návod je níže.</p>
+    </section>
+
+    <section class="card">
+      <h2>Nový účet nebo změna hesla</h2>
+      <form id="create-form" autocomplete="off" novalidate>
+        <div class="form-grid">
+          <label class="field">Jméno
+            <input id="new-name" class="text-input" type="text" maxlength="60" autocomplete="off" required>
+          </label>
+          <label class="field">Uživatelské jméno
+            <input id="new-user" class="text-input" type="text" maxlength="30" autocomplete="off" autocapitalize="none" spellcheck="false" required>
+          </label>
+          <label class="field">Heslo
+            <span class="pw-wrap">
+              <input id="new-password" class="text-input" type="text" maxlength="64" autocomplete="new-password" required>
+              <button id="btn-generate" class="btn small" type="button" title="Vygeneruje silné náhodné heslo">Generovat</button>
+            </span>
+          </label>
+        </div>
+        <p class="hint">Uživatelské jméno: malá písmena, číslice, tečka, podtržítko nebo pomlčka (3–30 znaků). Heslo: min. 10 znaků, malé + velké písmeno a číslice. Když zadáš existující uživatelské jméno, vznikne řádek s novým heslem pro tento účet.</p>
+        <button id="btn-create" class="btn accent" type="submit">Vyrobit řádek účtu</button>
+      </form>
+
+      <div id="result-box" class="notice success" hidden style="margin-top:16px">
+        <strong>Řádek je hotový.</strong> Heslo předej uživateli (zobrazí se jen teď):
+        <div id="result-cred" class="cred-box"></div>
+        <p style="margin:10px 0 6px">Tento řádek vlož do souboru <b>accounts.js</b>:</p>
+        <textarea id="result-line" class="text-input code-area" readonly rows="4"></textarea>
+        <div class="inline-actions" style="margin-top:8px">
+          <button id="btn-copy-line" class="btn small" type="button">Zkopírovat řádek</button>
+          <button id="btn-copy-cred" class="btn small" type="button">Zkopírovat přihlašovací údaje</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Jak změnu uložit na GitHubu</h2>
+      <ol class="steps">
+        <li>Otevři v repozitáři soubor <b>accounts.js</b> a klikni na ikonu tužky (Edit).</li>
+        <li><b>Nový účet:</b> vlož vygenerovaný řádek pod poslední účet (každý řádek musí končit čárkou).</li>
+        <li><b>Změna hesla:</b> nahraď řádek tohoto uživatele nově vygenerovaným.</li>
+        <li><b>Odebrání účtu:</b> smaž celý řádek tohoto uživatele.</li>
+        <li>Klikni <b>Commit changes</b>. Za minutu až dvě se změna projeví na webu.</li>
+      </ol>
+      <p class="hint">Účet admin (první s rolí „admin“) je jediný administrátor. Nově vytvořené účty jsou vždy běžní uživatelé.</p>
+    </section>
+  </main>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="config.js"></script>
+  <script src="helpers.js"></script>
+  <script src="accounts.js"></script>
+  <script src="auth.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

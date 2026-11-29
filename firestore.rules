@@ -1,0 +1,77 @@
+// firebase/firestore.rules
+// Vlož do: Firebase Console -> Firestore Database -> Pravidla -> Publikovat.
+//
+// Princip:
+//  - Přístup k aplikaci má jen ten, kdo má v kolekci "users" svůj dokument s active == true.
+//  - Dokumenty v "users" zakládá, blokuje a maže pouze administrátor (role == 'admin').
+//  - Role se nedá změnit zvenku: nové účty mají vždy role 'user'. Jediný admin se zakládá
+//    ručně v konzoli (README, krok 3) – přes aplikaci další admin vzniknout nemůže.
+//  - Běžný uživatel smí ve svém dokumentu měnit jen mustChangePassword a lastLogin.
+//  - Všechno ostatní je zakázané.
+
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function profile() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+    }
+
+    function hasProfile() {
+      return signedIn() &&
+        exists(/databases/$(database)/documents/users/$(request.auth.uid));
+    }
+
+    function isActiveUser() {
+      return hasProfile() && profile().active == true;
+    }
+
+    function isAdmin() {
+      return isActiveUser() && profile().role == 'admin';
+    }
+
+    match /users/{uid} {
+
+      // Každý přihlášený smí přečíst jen svůj profil (aplikace z něj pozná, zda je účet aktivní).
+      allow get: if signedIn() && (request.auth.uid == uid || isAdmin());
+
+      // Seznam všech účtů vidí jen admin.
+      allow list: if isAdmin();
+
+      // Admin zakládá účty: role vždy 'user', jen povolená pole.
+      allow create: if isAdmin()
+        && request.resource.data.role == 'user'
+        && request.resource.data.active == true
+        && request.resource.data.keys().hasOnly(
+             ['email', 'name', 'role', 'active', 'mustChangePassword', 'createdAt', 'createdBy']);
+
+      // Admin smí měnit jen jméno, blokaci a příznak změny hesla – a nikdy svůj vlastní účet.
+      allow update: if (
+          isAdmin()
+          && uid != request.auth.uid
+          && resource.data.role == 'user'
+          && request.resource.data.diff(resource.data).affectedKeys()
+               .hasOnly(['name', 'active', 'mustChangePassword'])
+        ) || (
+          // Uživatel: jen svoje dvě pole a jen když je účet aktivní.
+          signedIn()
+          && request.auth.uid == uid
+          && resource.data.active == true
+          && request.resource.data.diff(resource.data).affectedKeys()
+               .hasOnly(['mustChangePassword', 'lastLogin'])
+        );
+
+      // Admin smí odebrat jakýkoli běžný účet, nikdy sám sebe.
+      allow delete: if isAdmin() && uid != request.auth.uid && resource.data.role == 'user';
+    }
+
+    // Cokoli jiného je zakázáno.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

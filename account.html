@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com; frame-src https://*.firebaseapp.com; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <meta name="referrer" content="no-referrer">
+  <title>Můj účet – Hudební studio</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="auth.css">
+</head>
+<body class="page">
+
+  <header class="page-bar">
+    <a id="back" class="btn" href="index.html">← Zpět do studia</a>
+    <h1>Můj účet</h1>
+    <span class="spacer"></span>
+    <button id="btn-logout" class="btn" type="button">Odhlásit</button>
+  </header>
+
+  <main class="page-main narrow">
+
+    <div id="force-notice" class="notice warn" hidden>
+      Přihlásil ses dočasným heslem. Než budeš pokračovat, nastav si vlastní heslo.
+    </div>
+
+    <section class="card">
+      <h2>Údaje</h2>
+      <p style="margin:0 0 6px"><strong id="acc-name"></strong></p>
+      <p style="margin:0;color:var(--text-dim)"><span id="acc-email"></span> · <span id="acc-role"></span></p>
+    </section>
+
+    <section class="card">
+      <h2>Změna hesla</h2>
+      <div id="notice" class="notice" hidden></div>
+      <form id="pw-form" novalidate>
+        <input type="text" id="pw-username" autocomplete="username" hidden>
+        <label class="field">Současné heslo
+          <input id="pw-current" class="text-input" type="password" autocomplete="current-password" required>
+        </label>
+        <label class="field">Nové heslo
+          <input id="pw-new" class="text-input" type="password" autocomplete="new-password" required>
+        </label>
+        <div class="strength"><div id="strength-bar"></div></div>
+        <p class="hint" id="pw-hint"></p>
+        <label class="field">Nové heslo znovu
+          <input id="pw-repeat" class="text-input" type="password" autocomplete="new-password" required>
+        </label>
+        <button id="pw-submit" class="btn accent" type="submit">Změnit heslo</button>
+      </form>
+    </section>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="helpers.js"></script>
+  <script src="firebase-config.js"></script>
+  <script src="firebase-app-compat.js"></script>
+  <script src="firebase-auth-compat.js"></script>
+  <script src="firebase-firestore-compat.js"></script>
+  <script src="auth.js"></script>
+  <script src="account.js"></script>
+</body>
+</html>
